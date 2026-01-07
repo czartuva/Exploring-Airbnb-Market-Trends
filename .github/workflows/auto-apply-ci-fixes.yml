@@ -1,0 +1,51 @@
+name: Auto-apply CI fixes
+
+on:
+  workflow_run:
+    workflows: ["Run demo"]
+    types: [completed]
+
+jobs:
+  create-fixes-pr:
+    if: ${{ github.event.workflow_run.conclusion == 'failure' }}
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Make helper executable
+        run: chmod +x ./apply-ci-fixes.sh || true
+
+      - name: Apply common pins
+        run: |
+          set -e
+          ./apply-ci-fixes.sh pin-pandas || true
+          ./apply-ci-fixes.sh pin-openpyxl || true
+          ./apply-ci-fixes.sh pin-pytest || true
+
+      - name: Create branch and commit pins
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          BRANCH="automatic/ci-pins-$(date +%s)"
+          git checkout -b "$BRANCH"
+          if git diff --quiet; then
+            echo "No changes to apply; exiting"
+            exit 0
+          fi
+          git add requirements.txt
+          git commit -m "ci: pin deps to mitigate CI build issues [auto]" || true
+
+      - name: Create Pull Request
+        uses: peter-evans/create-pull-request@v5
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          commit-message: "ci: pin deps to mitigate CI build issues [auto]"
+          branch: automatic/ci-pins
+          title: "ci: auto pin dependencies to fix CI"
+          body: |
+            The `Run demo` workflow failed. This automated PR pins a few dependencies that commonly cause build issues so we can run the workflow again and verify whether pinning resolves the failure.
+
+            If this PR isn't appropriate, please close it and we'll investigate further.
+          base: main

@@ -12,7 +12,10 @@ pip install -r requirements.txt
 3. To run a quick headless demo (reproduces the notebook EDA and prints summaries):
 
 ```bash
-python run_demo.py
+# Use --data-dir to point to a data folder, or set RUN_DEMO_DATA_DIR env var
+python run_demo.py --data-dir data
+# or
+RUN_DEMO_DATA_DIR=data python run_demo.py
 ```
 
 4. To open the notebook interactively, start Jupyter Lab and forward port 8888 in Codespaces:
@@ -57,4 +60,8 @@ gh pr create --title "chore(ci): add demo workflow + devcontainer and demo scrip
 
 > Tip: If you want me to apply any specific fix automatically, say which failure you'd like me to prepare (dependency pin, parsing tolerance, or workflow changes) and I'll add the patch to this branch so you can push it.
 
-> If you prefer, I can additionally prepare a small `apply-ci-fixes.sh` script with a set of ready-to-apply patches to quickly iterate on failures.Wed Jan  7 10:34:48 UTC 2026 — trigger CI
+> If you prefer, I can additionally prepare a small `apply-ci-fixes.sh` script with a set of ready-to-apply patches to quickly iterate on failures.
+
+> NOTE: A polished PR description is available at `.github/PR_BODY.md` — you can copy this into the PR description or run the suggested `gh pr edit` command to apply it directly.
+
+Wed Jan  7 10:34:48 UTC 2026 — trigger CI

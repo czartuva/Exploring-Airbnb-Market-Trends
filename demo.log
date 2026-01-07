@@ -1,0 +1,45 @@
+Reading data files from: /workspaces/Exploring-Airbnb-Market-Trends/data
+
+Merged dataframe shape: (25209, 7)
+
+Sample rows:
+  listing_id       price               nbhood_full                               description       room_type   host_name  last_review
+       2595 225 dollars        Manhattan, Midtown                     Skylit Midtown Castle Entire home/apt    Jennifer  May 21 2019
+       3831  89 dollars    Brooklyn, Clinton Hill           Cozy Entire Floor of Brownstone Entire home/apt LisaRoxanne July 05 2019
+       5099 200 dollars    Manhattan, Murray Hill Large Cozy 1 BR Apartment In Midtown East Entire home/apt       Chris June 22 2019
+       5178  79 dollars Manhattan, Hell's Kitchen           Large Furnished Room Near B'way    private room    Shunichi June 24 2019
+       5238 150 dollars      Manhattan, Chinatown        Cute & Cozy Lower East Side 1 bdrm Entire home/apt         Ben June 09 2019
+
+Top 10 Lowest Prices:
+  listing_id  price
+   20333471      0
+   20523843      0
+   20639628      0
+   20639792      0
+   20639914      0
+   21291569      0
+   21304320      0
+   18490141     10
+   21869057     10
+   24412104     10
+
+Top 10 Highest Prices:
+  listing_id  price
+   34895693   7500
+   33397385   5100
+   30035166   5000
+   33029434   3613
+   22263855   3000
+   35297214   2995
+   23860219   2990
+   33133321   2600
+     893413   2500
+   25018204   2500
+
+Earliest review: 2019-01-01 | Latest review: 2019-07-09
+Number of private rooms: 11356
+Average listing price: 141.78
+
+Review dates summary:
+ first_reviewed last_reviewed  nb_private_rooms  avg_price
+    2019-01-01    2019-07-09             11356     141.78
