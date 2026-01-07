@@ -57,4 +57,4 @@ gh pr create --title "chore(ci): add demo workflow + devcontainer and demo scrip
 
 > Tip: If you want me to apply any specific fix automatically, say which failure you'd like me to prepare (dependency pin, parsing tolerance, or workflow changes) and I'll add the patch to this branch so you can push it.
 
-> If you prefer, I can additionally prepare a small `apply-ci-fixes.sh` script with a set of ready-to-apply patches to quickly iterate on failures.
+> If you prefer, I can additionally prepare a small `apply-ci-fixes.sh` script with a set of ready-to-apply patches to quickly iterate on failures.Wed Jan  7 10:34:48 UTC 2026 — trigger CI
